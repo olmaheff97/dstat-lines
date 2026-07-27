@@ -1,0 +1,9 @@
+[package]
+name = "dstat-lines"
+version = "0.1.0"
+edition = "2021"
+authors = ["Lucia Molina"]
+description = "Added and removed line counts between two files"
+license = "MIT"
+
+[dependencies]

@@ -2,6 +2,7 @@
 
 mod diff;
 mod error;
+mod report;
 
 use std::env;
 use std::fs;
@@ -9,13 +10,14 @@ use std::process::ExitCode;
 
 use diff::diff_text;
 use error::DstatError;
+use report::summary;
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
 
     match run(&args) {
-        Ok(stat) => {
-            println!("+{} -{} ({} unchanged)", stat.added, stat.removed, stat.unchanged);
+        Ok(line) => {
+            println!("{line}");
             ExitCode::SUCCESS
         }
         Err(err) => {
@@ -25,7 +27,7 @@ fn main() -> ExitCode {
     }
 }
 
-fn run(args: &[String]) -> Result<diff::DiffStat, DstatError> {
+fn run(args: &[String]) -> Result<String, DstatError> {
     if args.len() < 2 {
         return Err(DstatError::MissingOperands);
     }
@@ -35,7 +37,7 @@ fn run(args: &[String]) -> Result<diff::DiffStat, DstatError> {
 
     let left = read_file(&args[0])?;
     let right = read_file(&args[1])?;
-    Ok(diff_text(&left, &right))
+    Ok(summary(diff_text(&left, &right)))
 }
 
 fn read_file(path: &str) -> Result<String, DstatError> {

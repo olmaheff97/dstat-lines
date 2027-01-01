@@ -3,6 +3,7 @@
 mod diff;
 mod error;
 mod report;
+mod usage;
 
 use std::env;
 use std::fs;
@@ -11,8 +12,7 @@ use std::process::ExitCode;
 use diff::diff_text;
 use error::DstatError;
 use report::summary;
-
-const USAGE: &str = "usage: dstat <left> <right>\n\nPrint added and removed line counts between two files.\n";
+use usage::USAGE;
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();

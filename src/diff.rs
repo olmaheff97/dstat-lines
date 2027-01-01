@@ -99,4 +99,19 @@ mod tests {
         assert_eq!(split_lines("a\nb\n").len(), 2);
         assert_eq!(split_lines("a\nb").len(), 2);
     }
+
+    #[test]
+    fn trailing_whitespace_is_significant() {
+        let stat = diff_text("a\n", "a \n");
+        assert_eq!(stat.added, 1);
+        assert_eq!(stat.removed, 1);
+        assert_eq!(stat.unchanged, 0);
+    }
+
+    #[test]
+    fn repeated_lines_count_once_per_occurrence() {
+        let stat = diff_text("x\nx\n", "x\n");
+        assert_eq!(stat.removed, 1);
+        assert_eq!(stat.unchanged, 1);
+    }
 }
